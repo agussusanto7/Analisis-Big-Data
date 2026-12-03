@@ -1,0 +1,10 @@
+# Big Data storage layers (dihasilkan otomatis oleh notebook & melebihi batas 100 MB GitHub)
+bigdata_project/data/
+bigdata_project/reports_output.zip
+
+# Python, Jupyter & OS temporary files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

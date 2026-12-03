@@ -1,0 +1,9 @@
+phase,duration_sec,duration_min,notes
+Fase 1 - Setup & Konfigurasi,98.53,1.64,"Spark 3.5.10, Delta=True"
+Fase 2 - Ingestion ke Bronze,39.52,0.66,"20,332,093 baris, 326.10 MB"
+"Fase 3 - Validasi, Data Contract & DLQ",214.42,3.57,"Valid=19,213,874, DLQ=1,118,219"
+Fase 4 - Transformasi ke Silver,251.86,4.2,"19,213,874 baris, 627.80 MB"
+Fase 5 - Benchmark Teknis & Data Skew,341.11,5.69,CSV=666.6MB vs Zstd=73.8MB
+Fase 6 - Gold Layer & EDA Deskriptif (8 Grafik),113.31,1.89,"Gold=218,400 baris, 2.94 MB Zstd"
+Fase 7 - Feature Engineering & MLlib,336.47,5.61,"Best=RandomForestRegressor, Test RMSE=22.341"
+"Fase 8 - Insight Bisnis, Delta Time Travel & Retensi",28.23,0.47,
