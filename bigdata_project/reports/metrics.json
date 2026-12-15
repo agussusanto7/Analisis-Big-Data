@@ -1,0 +1,587 @@
+{
+  "config": {
+    "seed": 42,
+    "months_requested": [
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06"
+    ],
+    "benchmark_month": "2024-03",
+    "top_n_zones": 50,
+    "use_drive": true,
+    "work_path": "/content/bigdata_work",
+    "use_delta_requested": true,
+    "use_weather_requested": true,
+    "spark_driver_memory": "8g",
+    "shuffle_partitions": 32,
+    "spark_version": "3.5.10",
+    "default_parallelism": 2,
+    "delta_active": true
+  },
+  "bronze": {
+    "ingested_months": [
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06"
+    ],
+    "trip_rows_total": 20332093,
+    "trip_size_mb": 326.095,
+    "zone_lookup_rows": 265,
+    "weather_available": true
+  },
+  "data_quality": {
+    "total_rows": 20332093,
+    "valid_rows": 19213874,
+    "quarantine_rows": 1118219,
+    "valid_pct": 94.5,
+    "quarantine_pct": 5.5,
+    "valid_passenger_null_flagged": 1783886,
+    "quarantine_size_mb": 110.957,
+    "errors_by_type": {
+      "out_of_month_range": {
+        "rows": 149,
+        "pct_of_bronze": 0.001
+      },
+      "duplicate_record": {
+        "rows": 914,
+        "pct_of_bronze": 0.004
+      },
+      "invalid_location_id": {
+        "rows": 208872,
+        "pct_of_bronze": 1.027
+      },
+      "invalid_passenger_count": {
+        "rows": 221273,
+        "pct_of_bronze": 1.088
+      },
+      "invalid_duration": {
+        "rows": 247548,
+        "pct_of_bronze": 1.218
+      },
+      "invalid_fare_or_total": {
+        "rows": 324332,
+        "pct_of_bronze": 1.595
+      },
+      "invalid_trip_distance": {
+        "rows": 365047,
+        "pct_of_bronze": 1.795
+      }
+    },
+    "monthly": [
+      {
+        "year_month": "2024-01",
+        "total_rows": 2964624,
+        "valid_rows": 2802025,
+        "quarantine_rows": 162599,
+        "valid_pct": 94.52,
+        "quarantine_pct": 5.48
+      },
+      {
+        "year_month": "2024-02",
+        "total_rows": 3007526,
+        "valid_rows": 2834736,
+        "quarantine_rows": 172790,
+        "valid_pct": 94.25,
+        "quarantine_pct": 5.75
+      },
+      {
+        "year_month": "2024-03",
+        "total_rows": 3582628,
+        "valid_rows": 3360012,
+        "quarantine_rows": 222616,
+        "valid_pct": 93.79,
+        "quarantine_pct": 6.21
+      },
+      {
+        "year_month": "2024-04",
+        "total_rows": 3514289,
+        "valid_rows": 3334678,
+        "quarantine_rows": 179611,
+        "valid_pct": 94.89,
+        "quarantine_pct": 5.11
+      },
+      {
+        "year_month": "2024-05",
+        "total_rows": 3723833,
+        "valid_rows": 3533276,
+        "quarantine_rows": 190557,
+        "valid_pct": 94.88,
+        "quarantine_pct": 5.12
+      },
+      {
+        "year_month": "2024-06",
+        "total_rows": 3539193,
+        "valid_rows": 3349147,
+        "quarantine_rows": 190046,
+        "valid_pct": 94.63,
+        "quarantine_pct": 5.37
+      }
+    ]
+  },
+  "silver": {
+    "rows_total": 19213874,
+    "size_mb": 627.799,
+    "compression": "snappy",
+    "partitions": [
+      "year=2024/month=1",
+      "year=2024/month=2",
+      "year=2024/month=3",
+      "year=2024/month=4",
+      "year=2024/month=5",
+      "year=2024/month=6"
+    ],
+    "reconciliation_diff": 0
+  },
+  "benchmark": {
+    "benchmark_month": "2024-03",
+    "benchmark_rows": 3360012,
+    "disk_size_mb": {
+      "csv": 666.558,
+      "parquet_snappy": 98.738,
+      "parquet_zstd": 73.847,
+      "ratio_csv_to_snappy": 6.75,
+      "ratio_csv_to_zstd": 9.03
+    },
+    "query_agg_median_sec": {
+      "csv": 9.6047,
+      "csv_runs": [
+        11.5022,
+        7.4765,
+        9.6047
+      ],
+      "parquet_snappy": 0.6825,
+      "snappy_runs": [
+        0.6825,
+        0.9797,
+        0.6504
+      ],
+      "parquet_zstd": 0.6378,
+      "zstd_runs": [
+        0.6402,
+        0.5975,
+        0.6378
+      ],
+      "speedup_snappy_vs_csv": 14.07
+    },
+    "column_projection_median_sec": {
+      "parquet_2cols": 0.5092,
+      "parquet_allcols": 3.9631,
+      "csv_2cols": 9.6113,
+      "csv_allcols": 32.5082
+    },
+    "partition_pruning_median_sec": {
+      "pruned_1month": 0.6492,
+      "full_allmonths": 1.8436,
+      "speedup": 2.84
+    },
+    "data_skew": {
+      "active_zones": 258,
+      "top_zone": "Midtown Center",
+      "max_zone_trips": 915176,
+      "median_zone_trips": 1951.5,
+      "skew_ratio_max_to_median": 469.0,
+      "top10_share_pct": 37.71,
+      "top50_share_pct": 95.93,
+      "salting_demo_std_sec": 0.7472,
+      "salting_demo_salted_sec": 1.4007
+    }
+  },
+  "gold_eda": {
+    "gold_rows": 218400,
+    "zero_demand_rows": 5057,
+    "zero_demand_pct": 2.32,
+    "top50_coverage_pct": 95.93,
+    "gold_size_mb_zstd": 2.945,
+    "avg_daily_trips": 105570.7,
+    "peak_day": {
+      "date": "2024-05-16",
+      "trips": 136873
+    },
+    "low_day": {
+      "date": "2024-01-07",
+      "trips": 63567
+    },
+    "distance_quantiles_mi": {
+      "p25": 1.08,
+      "p50": 1.8,
+      "p75": 3.31,
+      "p95": 12.56
+    },
+    "duration_quantiles_min": {
+      "p25": 7.8,
+      "p50": 12.63,
+      "p75": 20.23,
+      "p95": 41.3
+    },
+    "weather_corr_temp": 0.2943191153291149,
+    "weather_corr_precip": 0.051264302397368164
+  },
+  "models": {
+    "feature_count": 25,
+    "features": [
+      "hour",
+      "day_of_week",
+      "is_weekend",
+      "day_of_month",
+      "is_holiday",
+      "hour_sin",
+      "hour_cos",
+      "dow_sin",
+      "dow_cos",
+      "lag_1h",
+      "lag_2h",
+      "lag_3h",
+      "lag_24h",
+      "lag_168h",
+      "rolling_mean_3h",
+      "rolling_mean_24h",
+      "rolling_std_24h",
+      "temp_c",
+      "precipitation_mm",
+      "windspeed_kmh",
+      "is_raining",
+      "zone_mean_train",
+      "zone_hour_mean_train",
+      "zone_dow_mean_train",
+      "pu_borough_idx"
+    ],
+    "split_months": {
+      "train": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "val": [
+        5
+      ],
+      "test": [
+        6
+      ]
+    },
+    "split_rows": {
+      "train": 136800,
+      "val": 37200,
+      "test": 36000
+    },
+    "best_model_name": "RandomForestRegressor",
+    "best_model_config": "RandomForest(trees=60,depth=10)",
+    "beats_seasonal_naive": true,
+    "rmse_improvement_vs_seasonal_pct": 32.06,
+    "test_comparison": [
+      {
+        "model": "RandomForestRegressor (Best)",
+        "split": "test",
+        "rmse": 22.1964,
+        "mae": 13.305,
+        "r2": 0.9426,
+        "wape_pct": 15.01,
+        "smape_pct": 25.8
+      },
+      {
+        "model": "GBTRegressor (Best)",
+        "split": "test",
+        "rmse": 23.3958,
+        "mae": 14.0829,
+        "r2": 0.9362,
+        "wape_pct": 15.89,
+        "smape_pct": 28.93
+      },
+      {
+        "model": "LinearRegression (Best)",
+        "split": "test",
+        "rmse": 23.4108,
+        "mae": 14.4252,
+        "r2": 0.9361,
+        "wape_pct": 16.28,
+        "smape_pct": 33.57
+      },
+      {
+        "model": "Baseline 2: Seasonal Naive (lag_168h)",
+        "split": "test",
+        "rmse": 32.6724,
+        "mae": 18.7154,
+        "r2": 0.8756,
+        "wape_pct": 21.12,
+        "smape_pct": 33.56
+      },
+      {
+        "model": "Baseline 1: Naive (lag_1h)",
+        "split": "test",
+        "rmse": 34.1679,
+        "mae": 21.2926,
+        "r2": 0.8639,
+        "wape_pct": 24.02,
+        "smape_pct": 40.74
+      }
+    ],
+    "tuning_validation_log": [
+      {
+        "model": "LinearRegression(reg=0.01)",
+        "split": "val",
+        "rmse": 23.7687,
+        "mae": 14.4299,
+        "r2": 0.9399,
+        "wape_pct": 15.92,
+        "smape_pct": 32.69,
+        "train_sec": 9.22
+      },
+      {
+        "model": "LinearRegression(reg=0.5)",
+        "split": "val",
+        "rmse": 23.7564,
+        "mae": 14.404,
+        "r2": 0.94,
+        "wape_pct": 15.89,
+        "smape_pct": 32.45,
+        "train_sec": 3.22
+      },
+      {
+        "model": "RandomForest(trees=40,depth=8)",
+        "split": "val",
+        "rmse": 23.0313,
+        "mae": 13.7842,
+        "r2": 0.9436,
+        "wape_pct": 15.2,
+        "smape_pct": 26.86,
+        "train_sec": 31.06
+      },
+      {
+        "model": "RandomForest(trees=60,depth=10)",
+        "split": "val",
+        "rmse": 22.1689,
+        "mae": 13.2242,
+        "r2": 0.9478,
+        "wape_pct": 14.59,
+        "smape_pct": 25.98,
+        "train_sec": 66.37
+      },
+      {
+        "model": "GBT(depth=5,step=0.08,iter=40)",
+        "split": "val",
+        "rmse": 23.2787,
+        "mae": 14.3283,
+        "r2": 0.9424,
+        "wape_pct": 15.8,
+        "smape_pct": 28.81,
+        "train_sec": 40.66
+      },
+      {
+        "model": "GBT(depth=5,step=0.12,iter=40)",
+        "split": "val",
+        "rmse": 22.9027,
+        "mae": 13.9436,
+        "r2": 0.9442,
+        "wape_pct": 15.38,
+        "smape_pct": 28.12,
+        "train_sec": 32.83
+      },
+      {
+        "model": "GBT(depth=7,step=0.08,iter=40)",
+        "split": "val",
+        "rmse": 22.5057,
+        "mae": 13.6952,
+        "r2": 0.9462,
+        "wape_pct": 15.11,
+        "smape_pct": 28.6,
+        "train_sec": 47.24
+      },
+      {
+        "model": "GBT(depth=7,step=0.12,iter=40)",
+        "split": "val",
+        "rmse": 22.8426,
+        "mae": 13.7602,
+        "r2": 0.9445,
+        "wape_pct": 15.18,
+        "smape_pct": 29.31,
+        "train_sec": 45.89
+      }
+    ],
+    "top10_feature_importance": [
+      {
+        "feature": "lag_168h",
+        "importance": 0.4302631178580871
+      },
+      {
+        "feature": "lag_1h",
+        "importance": 0.22703548075795352
+      },
+      {
+        "feature": "zone_hour_mean_train",
+        "importance": 0.131422477904365
+      },
+      {
+        "feature": "lag_24h",
+        "importance": 0.07412809679857509
+      },
+      {
+        "feature": "rolling_mean_3h",
+        "importance": 0.05058470597540151
+      },
+      {
+        "feature": "lag_2h",
+        "importance": 0.03836002811374227
+      },
+      {
+        "feature": "zone_dow_mean_train",
+        "importance": 0.01408958716729965
+      },
+      {
+        "feature": "lag_3h",
+        "importance": 0.008444406241209962
+      },
+      {
+        "feature": "hour",
+        "importance": 0.005358830583743701
+      },
+      {
+        "feature": "hour_cos",
+        "importance": 0.004577713430575984
+      }
+    ],
+    "error_by_borough": [
+      {
+        "pu_borough": "Queens",
+        "n_samples": 2160,
+        "rmse": 36.391871734404276,
+        "mae": 22.608546296296318,
+        "wape_pct": 18.413853434135873,
+        "avg_actual": 122.7800925925926
+      },
+      {
+        "pu_borough": "Manhattan",
+        "n_samples": 33840,
+        "rmse": 20.966441059825367,
+        "mae": 12.711104609929,
+        "wape_pct": 14.702704051462682,
+        "avg_actual": 86.45419621749409
+      }
+    ],
+    "worst_rmse_hour": {
+      "hour": 23,
+      "rmse": 32.09
+    },
+    "worst_wape_hour": {
+      "hour": 4,
+      "wape_pct": 30.95
+    }
+  },
+  "delta_time_travel": {
+    "executed": true,
+    "target_zone": "Battery Park City",
+    "target_ts": "2024-01-01 00:00:00",
+    "v0_trip_count": 14,
+    "v1_trip_count": 19,
+    "size_v0_mb": 3.146,
+    "size_v1_mb": 3.661
+  },
+  "phase_timings": [
+    {
+      "phase": "Fase 1 - Setup & Konfigurasi",
+      "duration_sec": 82.78,
+      "duration_min": 1.38,
+      "notes": "Spark 3.5.10, Delta=True"
+    },
+    {
+      "phase": "Fase 2 - Ingestion ke Bronze",
+      "duration_sec": 38.27,
+      "duration_min": 0.64,
+      "notes": "20,332,093 baris, 326.10 MB"
+    },
+    {
+      "phase": "Fase 3 - Validasi, Data Contract & DLQ",
+      "duration_sec": 185.88,
+      "duration_min": 3.1,
+      "notes": "Valid=19,213,874, DLQ=1,118,219"
+    },
+    {
+      "phase": "Fase 4 - Transformasi ke Silver",
+      "duration_sec": 222.49,
+      "duration_min": 3.71,
+      "notes": "19,213,874 baris, 627.80 MB"
+    },
+    {
+      "phase": "Fase 5 - Benchmark Teknis & Data Skew",
+      "duration_sec": 254.84,
+      "duration_min": 4.25,
+      "notes": "CSV=666.6MB vs Zstd=73.8MB"
+    },
+    {
+      "phase": "Fase 6 - Gold Layer & EDA Deskriptif (8 Grafik)",
+      "duration_sec": 86.48,
+      "duration_min": 1.44,
+      "notes": "Gold=218,400 baris, 2.94 MB Zstd"
+    },
+    {
+      "phase": "Fase 7 - Feature Engineering & MLlib",
+      "duration_sec": 334.38,
+      "duration_min": 5.57,
+      "notes": "Best=RandomForestRegressor, Test RMSE=22.196"
+    },
+    {
+      "phase": "Fase 8 - Insight Bisnis, Delta Time Travel & Retensi",
+      "duration_sec": 25.15,
+      "duration_min": 0.42,
+      "notes": ""
+    }
+  ],
+  "adjustments": [
+    "Keluaran Spark (Silver/Quarantine/Gold/Benchmark/Model) ditulis ke disk lokal Colab (/content/bigdata_work), bukan langsung ke Google Drive, karena pada eksekusi sebelumnya FUSE Google Drive memotong 4 berkas partisi Silver menjadi 0 byte. Gold & model disalin kembali ke Drive di akhir notebook."
+  ],
+  "fleet_recommendation": {
+    "target_hour_ts": "2024-06-07 18:00:00",
+    "fleet_total_simulated": 500,
+    "allocatable_fleet": 450,
+    "reserve_buffer": 50,
+    "top5_zones": [
+      {
+        "pu_zone": "Midtown Center",
+        "pu_borough": "Manhattan",
+        "prediction": 455.46,
+        "label": 482.0,
+        "demand_share_pct": 5.68,
+        "recommended_cars": 26
+      },
+      {
+        "pu_zone": "Upper East Side North",
+        "pu_borough": "Manhattan",
+        "prediction": 438.59,
+        "label": 418.0,
+        "demand_share_pct": 5.47,
+        "recommended_cars": 25
+      },
+      {
+        "pu_zone": "Upper East Side South",
+        "pu_borough": "Manhattan",
+        "prediction": 438.33,
+        "label": 375.0,
+        "demand_share_pct": 5.47,
+        "recommended_cars": 25
+      },
+      {
+        "pu_zone": "Midtown East",
+        "pu_borough": "Manhattan",
+        "prediction": 285.05,
+        "label": 272.0,
+        "demand_share_pct": 3.56,
+        "recommended_cars": 16
+      },
+      {
+        "pu_zone": "Murray Hill",
+        "pu_borough": "Manhattan",
+        "prediction": 274.0,
+        "label": 313.0,
+        "demand_share_pct": 3.42,
+        "recommended_cars": 15
+      }
+    ]
+  },
+  "total_runtime_sec": 1230.27,
+  "total_runtime_min": 20.5
+}

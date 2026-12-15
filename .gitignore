@@ -1,0 +1,21 @@
+# Big Data storage layers (dihasilkan otomatis oleh notebook & melebihi batas 100 MB GitHub)
+bigdata_project/data/
+bigdata_project/reports_output.zip
+
+# Python, Jupyter & OS temporary files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# File sementara Microsoft Office (muncul saat dokumen sedang dibuka)
+~$*
+~WRL*.tmp
+
+# File pribadi lokal (catatan presenter, salinan belajar, foto instruksi) — tidak ikut repo
+CLAUDE.md
+prompt-skill-explore-folder.md
+intruksitugas*.jpeg
+bigdata_project/Script_*
+bigdata_project/notebooks/BigData_NYC_Taxi_Demand_BELAJAR.ipynb
